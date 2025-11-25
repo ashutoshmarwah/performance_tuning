@@ -1,0 +1,11 @@
+@ashtop event2 1=1 "TIMESTAMP'2025-11-25 00:40:00'" "TIMESTAMP'2025-11-25 00:55:00'"
+
+-- run from SQL*Plus / SQLcl where ashtop.sql is in your path
+-- grouping cols = sql_id
+-- filter = only foreground sessions and non-null sql_id
+@ashtop sql_id "session_type='FOREGROUND' AND sql_id IS NOT NULL" "TIMESTAMP'2025-11-25 00:40:00'" "TIMESTAMP'2025-11-25 00:55:00'"
+What this does:
+&1 = sql_id → groups ASH samples by SQL_ID
+&2 = session filter (here we only look at foreground sessions and non-null sql_id)
+&3 / &4 are your from/to timestamps
+The totalseconds column returned by ashtop is the count of ASH samples per SQL_ID in that window — that is your top-by-elapsed (i.e., which SQL consumed the most active seconds).
